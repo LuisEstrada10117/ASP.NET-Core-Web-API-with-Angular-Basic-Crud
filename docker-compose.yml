@@ -1,0 +1,21 @@
+name: angular-crud
+
+services:
+  backend:
+    build: ./webapi
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - crud_data:/data
+
+  frontend:
+    build: ./angular
+    restart: unless-stopped
+    ports:
+      - "8002:80"
+    depends_on:
+      - backend
+
+volumes:
+  crud_data:

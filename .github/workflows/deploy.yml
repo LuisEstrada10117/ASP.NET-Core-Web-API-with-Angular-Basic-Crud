@@ -1,0 +1,21 @@
+name: CI-CD Angular NET
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, angular-crud]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and Deploy
+        run: docker compose up -d --build
+
+      - name: Verify containers
+        run: docker compose ps
